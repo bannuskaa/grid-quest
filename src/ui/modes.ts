@@ -3,6 +3,7 @@ import { bfs } from '../algos/bfs';
 import { dfs } from '../algos/dfs';
 import { dijkstra, optimal } from '../algos/dijkstra';
 import { rollout } from '../algos/policy';
+import { bestReward } from '../algos/bestReward';
 import { argmax, episodesToConvergence, meanLast, qlearning } from '../algos/qlearning';
 import { solve } from '../algos/search';
 import type { AnyStep, QStep, SearchResult, SearchStep, VIStep } from '../algos/types';
@@ -498,19 +499,12 @@ export class LevelScreen {
       this.syncTabs();
     }
 
-    const ref = optimal(new GridEnv(this.level));
-    const useCost = this.level.cells.includes('mud');
-    const unit = useCost ? 'cost' : 'steps';
-    const you = useCost ? p.cost : p.steps;
-    const opt = ref.path ? (useCost ? ref.cost : ref.path.length - 1) : NaN;
     const title =
       outcome === 'goal'
         ? 'GOAL!'
         : outcome === 'treasure'
           ? `TREASURE +${this.level.rewards.treasure}`
           : 'FELL IN A HOLE';
-    const rl = this.level.algorithms.some(isRL);
-    const max = Math.max(you, opt || 0, 1);
 
     this.showOverlay(
       h(
@@ -518,20 +512,11 @@ export class LevelScreen {
         { class: 'result-card', role: 'dialog', 'aria-label': 'Result' },
         h('h2', { class: 'px', style: `color:${finished ? TOKENS.yellow : TOKENS.pink}` }, title),
         h('p', { class: 'big' }, `You: ${p.steps} steps, ${seconds} s`),
-        finished && Number.isFinite(opt)
-          ? h(
-              'div',
-              { class: 'versus-rows' },
-              h(
-                'span',
-                { class: 'px card-title yellow' },
-                `YOU VS OPTIMAL · ${unit.toUpperCase()}`,
-              ),
-              blockRow('You', you, max, 'on-a'),
-              blockRow('Optimal (Dijkstra)', opt, max, 'on-d'),
-            )
-          : '',
-        rl ? h('p', {}, `Total reward: ${fmt(p.ret)}`) : '',
+        this.level.algorithms.some(isRL)
+          ? this.rewardVersus(p.ret)
+          : finished
+            ? this.stepsVersus(p.steps, p.cost)
+            : '',
         outcome === 'treasure'
           ? h('p', { class: 'muted' }, 'Was that the best treasure on the map?')
           : '',
@@ -556,6 +541,45 @@ export class LevelScreen {
             'Download CSV',
           ),
         ),
+      ),
+    );
+  }
+
+  /** Search levels: your steps (or cost, with mud) against Dijkstra's optimal path. */
+  private stepsVersus(steps: number, cost: number): HTMLElement | '' {
+    const ref = optimal(new GridEnv(this.level));
+    if (!ref.path) return '';
+    const useCost = this.level.cells.includes('mud');
+    const unit = useCost ? 'cost' : 'steps';
+    const you = useCost ? cost : steps;
+    const opt = useCost ? ref.cost : ref.path.length - 1;
+    const max = Math.max(you, opt, 1);
+    return h(
+      'div',
+      { class: 'versus-rows' },
+      h('span', { class: 'px card-title yellow' }, `YOU VS OPTIMAL · ${unit.toUpperCase()}`),
+      blockRow('You', you, max, 'on-a'),
+      blockRow('Optimal (Dijkstra)', opt, max, 'on-d'),
+    );
+  }
+
+  /** Value-iteration and Q-learning levels: your total reward against the best achievable. */
+  private rewardVersus(ret: number): HTMLElement {
+    const best = bestReward(new GridEnv(this.level));
+    if (!Number.isFinite(best.value)) return h('p', {}, `Total reward: ${fmt(ret)}`);
+    const lo = Math.min(0, ret, best.value);
+    const hi = Math.max(0, ret, best.value);
+    return h(
+      'div',
+      { class: 'versus-rows' },
+      h('span', { class: 'px card-title yellow' }, 'YOU VS BEST · REWARD'),
+      blockRow('You', ret, hi, 'on-a', lo),
+      blockRow(
+        best.expected ? 'Best expected reward' : 'Best possible',
+        best.value,
+        hi,
+        'on-d',
+        lo,
       ),
     );
   }
@@ -1287,14 +1311,19 @@ export class LevelScreen {
   }
 }
 
-/** One labelled row of 20 pixel blocks: the share of `max` that `value` fills. */
+/**
+ * One labelled row of 20 pixel blocks: how far `value` sits between `min` and `max`.
+ * With a negative `min` (rewards), even the lowest value keeps one block so both rows show.
+ */
 export function blockRow(
   label: string,
   value: number,
   max: number,
   onClass: 'on-a' | 'on-d',
+  min = 0,
 ): HTMLElement {
-  const filled = value <= 0 ? 0 : Math.max(1, Math.round((20 * value) / Math.max(max, 1)));
+  const share = (value - min) / Math.max(max - min, 1);
+  const filled = value <= min && min >= 0 ? 0 : Math.max(1, Math.min(20, Math.round(20 * share)));
   const blocks = h('div', { class: 'blocks', 'aria-hidden': 'true' });
   for (let k = 0; k < 20; k++)
     blocks.append(h('span', { class: `blk${k < filled ? ` ${onClass}` : ''}` }));
