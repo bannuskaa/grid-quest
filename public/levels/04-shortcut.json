@@ -1,0 +1,38 @@
+{
+  "id": 4,
+  "name": "Shortcut",
+  "width": 15,
+  "height": 15,
+  "map": [
+    "...............",
+    "...............",
+    "...............",
+    "...............",
+    "....#.....#....",
+    "....#.....#....",
+    "....#.....#....",
+    ".S..#.....#..G.",
+    "...............",
+    "...............",
+    "...............",
+    "...............",
+    "...............",
+    "...............",
+    "..............."
+  ],
+  "algorithms": ["dijkstra", "astar"],
+  "params": ["heuristic", "weight"],
+  "defaults": {
+    "heuristic": "none"
+  },
+  "hint": "Dijkstra searches in every direction; A* leans toward the goal using a guess of the distance left.",
+  "challenge": {
+    "metric": "astarNodes",
+    "target": 40,
+    "text": "Make A* expand fewer than 40 nodes.",
+    "hint": "Pick a heuristic."
+  },
+  "watchDefaults": {
+    "heuristic": "manhattan"
+  }
+}

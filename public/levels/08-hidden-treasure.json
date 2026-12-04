@@ -1,0 +1,40 @@
+{
+  "id": 8,
+  "name": "Hidden Treasure",
+  "width": 12,
+  "height": 12,
+  "map": [
+    "T#..........",
+    ".#..........",
+    ".#..........",
+    "............",
+    "............",
+    ".....S......",
+    "............",
+    "............",
+    "........####",
+    "........#...",
+    "........#...",
+    "...........G"
+  ],
+  "rewards": {
+    "step": -1,
+    "goal": 50,
+    "treasure": 5
+  },
+  "maxSteps": 300,
+  "algorithms": ["q-learning", "value-iteration"],
+  "params": ["epsilon", "decay", "episodes", "alpha", "gamma", "seed"],
+  "defaults": {
+    "alpha": 0.5,
+    "epsilon": 0,
+    "gamma": 0.95,
+    "episodes": 200
+  },
+  "hint": "A small treasure is tucked in the corner. A much bigger one is hidden in a walled room.",
+  "challenge": {
+    "metric": "bigReward",
+    "text": "Find an ε and episode count where Q-learning's greedy policy reaches the big treasure.",
+    "hint": "An agent that never explores never finds out what is behind the walls."
+  }
+}

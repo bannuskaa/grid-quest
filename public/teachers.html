@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Quest · For teachers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0b0d17; color: #eef1ff; font: 16px/1.6 'Space Grotesk', system-ui, sans-serif; }
+      main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+      a { color: #22d3ee; }
+      h1, h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; line-height: 1.6; }
+      h1 { font-size: 18px; color: #22d3ee; }
+      h2 { font-size: 11px; color: #facc15; margin-top: 32px; }
+      p, li { color: #a4abcc; }
+      strong { color: #eef1ff; }
+      .table { overflow-x: auto; border: 2px solid #2a3157; border-radius: 12px; background: #141829; }
+      table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #2a3157; vertical-align: top; }
+      th { font: 400 8px 'Press Start 2P', monospace; color: #a4abcc; }
+      tr:last-child td { border-bottom: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to the game</a></p>
+      <h1>GRID QUEST · FOR TEACHERS</h1>
+      <p>
+        Grid Quest teaches search and reinforcement learning through one loop per level:
+        <strong>Play</strong> the grid by hand, <strong>Watch</strong> an algorithm solve the same grid, then
+        <strong>Tune</strong> its parameters until a challenge is met. The player, every search algorithm, value iteration
+        and Q-learning all move through the same environment model, so their scores compare fairly.
+      </p>
+
+      <h2>LEVELS</h2>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Level</th><th>Algorithms</th><th>Learning outcome</th><th>Tune challenge</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>First Steps</td><td>BFS</td><td>BFS explores in rings and finds a shortest path.</td><td>Watch BFS once.</td></tr>
+            <tr><td>2</td><td>The Maze</td><td>BFS, DFS</td><td>BFS is optimal, DFS is not.</td><td>Pick a start where DFS's path is at least 2× longer.</td></tr>
+            <tr><td>3</td><td>Mud and Road</td><td>BFS, Dijkstra</td><td>Fewest steps ≠ cheapest path.</td><td>Raise the mud cost until BFS pays more than 10 extra (mud ≥ 7).</td></tr>
+            <tr><td>4</td><td>Shortcut</td><td>Dijkstra, A*</td><td>A good heuristic cuts the nodes expanded.</td><td>A* under 40 nodes (pick Manhattan or Euclidean).</td></tr>
+            <tr><td>5</td><td>Greedy Trap</td><td>A* with weight w</td><td>w &gt; 1 is faster but can lose optimality.</td><td>Find the w where the path stops being optimal (from w ≈ 2.5).</td></tr>
+            <tr><td>6</td><td>Ice Lake</td><td>Value iteration</td><td>With uncertainty, the best plan stays away from the holes.</td><td>Raise γ until the plan takes the safe route (γ ≥ 0.85).</td></tr>
+            <tr><td>7</td><td>Cliff Walk</td><td>Q-learning</td><td>Learning by trial and error; ε controls exploration.</td><td>50-episode mean above −20 within 300 episodes (turn on ε decay).</td></tr>
+            <tr><td>8</td><td>Hidden Treasure</td><td>Q-learning, value iteration</td><td>Too little exploration gets stuck on the small reward.</td><td>Find ε and an episode count whose greedy policy reaches the big treasure (e.g. ε 0.5, 500 episodes).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>CLASSROOM TIPS</h2>
+      <ul>
+        <li>Ask students to predict the algorithm's result before pressing Run, then compare with their own Play score.</li>
+        <li>Use <strong>Step</strong> to walk through BFS and DFS one expansion at a time and talk about the queue versus the stack.</li>
+        <li>On levels 7 and 8, change only the random seed: different curves from identical settings show why one run proves nothing.</li>
+        <li><strong>Download CSV</strong> exports every run (human and algorithm) with its parameters, for a spreadsheet exercise.</li>
+      </ul>
+    </main>
+  </body>
+</html>

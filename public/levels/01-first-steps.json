@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "name": "First Steps",
+  "width": 8,
+  "height": 8,
+  "map": [
+    "S.......",
+    "........",
+    "........",
+    "..#####.",
+    "........",
+    "........",
+    "........",
+    ".......G"
+  ],
+  "algorithms": ["bfs"],
+  "params": [],
+  "hint": "BFS spreads out in rings: every cell at distance d is reached before any cell at d + 1.",
+  "challenge": {
+    "metric": "watchAny",
+    "text": "Watch BFS find the goal.",
+    "hint": "Open the Watch tab and press Run."
+  }
+}

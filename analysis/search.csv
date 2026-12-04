@@ -1,0 +1,21 @@
+level,level_name,algorithm,heuristic,nodes_expanded,path_length,path_cost,optimal_cost,optimal
+1,First Steps,bfs,,59,14,14,14,yes
+1,First Steps,dfs,,15,14,14,14,yes
+1,First Steps,dijkstra,,59,14,14,14,yes
+1,First Steps,astar,manhattan,15,14,14,14,yes
+2,The Maze,bfs,,88,22,22,22,yes
+2,The Maze,dfs,,32,28,28,22,no
+2,The Maze,dijkstra,,88,22,22,22,yes
+2,The Maze,astar,manhattan,26,22,22,22,yes
+3,Mud and Road,bfs,,78,11,27,23,no
+3,Mud and Road,dfs,,134,133,277,23,no
+3,Mud and Road,dijkstra,,142,23,23,23,yes
+3,Mud and Road,astar,manhattan,43,23,23,23,yes
+4,Shortcut,bfs,,161,14,14,14,yes
+4,Shortcut,dfs,,43,42,42,14,no
+4,Shortcut,dijkstra,,161,14,14,14,yes
+4,Shortcut,astar,manhattan,21,14,14,14,yes
+5,Greedy Trap,bfs,,158,17,17,17,yes
+5,Greedy Trap,dfs,,60,59,59,17,no
+5,Greedy Trap,dijkstra,,158,17,17,17,yes
+5,Greedy Trap,astar,manhattan,48,17,17,17,yes

@@ -1,0 +1,35 @@
+{
+  "id": 6,
+  "name": "Ice Lake",
+  "width": 10,
+  "height": 10,
+  "map": [
+    "S.........",
+    "..........",
+    ".H........",
+    ".H........",
+    ".H........",
+    ".H........",
+    ".H........",
+    ".H........",
+    "..........",
+    "G........."
+  ],
+  "rewards": {
+    "step": -1,
+    "goal": 10,
+    "hole": -20
+  },
+  "slip": 0.2,
+  "algorithms": ["value-iteration"],
+  "params": ["gamma", "slip"],
+  "defaults": {
+    "gamma": 0.6
+  },
+  "hint": "On ice you slide sideways 20% of the time. The shortest route runs right along the holes.",
+  "challenge": {
+    "metric": "policyAvoidsEdges",
+    "text": "Change γ until the policy takes the safe route, away from every hole.",
+    "hint": "Try a higher γ."
+  }
+}

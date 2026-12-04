@@ -1,0 +1,31 @@
+{
+  "id": 5,
+  "name": "Greedy Trap",
+  "width": 15,
+  "height": 15,
+  "map": [
+    "...............",
+    "...............",
+    "...............",
+    "....######.....",
+    ".........#.....",
+    ".........#.....",
+    ".........#.....",
+    ".S.......#.....",
+    ".........#.....",
+    ".........#.....",
+    ".........#.....",
+    "....######..G..",
+    "...............",
+    "...............",
+    "..............."
+  ],
+  "algorithms": ["astar", "dijkstra"],
+  "params": ["weight", "heuristic"],
+  "hint": "Weighted A* trusts its heuristic more. Inside the U the heuristic points straight at a wall.",
+  "challenge": {
+    "metric": "astarSuboptimal",
+    "text": "Find a weight w where A*'s path stops being optimal.",
+    "hint": "Slide w up and watch the path cost."
+  }
+}

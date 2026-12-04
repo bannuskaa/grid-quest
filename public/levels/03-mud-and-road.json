@@ -1,0 +1,30 @@
+{
+  "id": 3,
+  "name": "Mud and Road",
+  "width": 12,
+  "height": 12,
+  "map": [
+    "S...........",
+    "............",
+    "............",
+    "~~~~~~..~~~~",
+    "~~~~~~..~~~~",
+    "~~~~~~..~~~~",
+    "~~~~~~..~~~~",
+    "............",
+    "............",
+    "............",
+    "............",
+    "G..........."
+  ],
+  "costs": { "mud": 5 },
+  "algorithms": ["bfs", "dijkstra"],
+  "params": ["mudCost"],
+  "hint": "BFS counts steps; Dijkstra adds up what each step costs. Mud costs more than road.",
+  "challenge": {
+    "metric": "costDiff",
+    "target": 10,
+    "text": "Make BFS's path cost more than 10 above Dijkstra's.",
+    "hint": "Raise the mud cost."
+  }
+}

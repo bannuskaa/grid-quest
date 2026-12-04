@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "name": "The Maze",
+  "width": 12,
+  "height": 12,
+  "map": [
+    "S...#.......",
+    ".##.#.####..",
+    ".#..........",
+    ".#.####.##.#",
+    ".#....#..#..",
+    ".####.##.#.#",
+    "......#..#..",
+    ".####.#.##.#",
+    ".#....#.....",
+    ".#.####.###.",
+    ".#..........",
+    "...#.#.###.G"
+  ],
+  "algorithms": ["bfs", "dfs"],
+  "params": ["start", "order"],
+  "hint": "DFS dives down the first corridor it sees; BFS checks every corridor one step at a time.",
+  "challenge": {
+    "metric": "dfsTwiceBfs",
+    "text": "Find a start where DFS's path is at least 2× longer than BFS's.",
+    "hint": "Tap cells to move the start. Starts with many routes to the goal fool DFS."
+  }
+}

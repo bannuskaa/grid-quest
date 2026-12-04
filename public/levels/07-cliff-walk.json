@@ -1,0 +1,20 @@
+{
+  "id": 7,
+  "name": "Cliff Walk",
+  "width": 12,
+  "height": 4,
+  "map": ["............", "............", "............", "SCCCCCCCCCCG"],
+  "rewards": { "step": -1, "goal": -1, "cliff": -100 },
+  "maxSteps": 200,
+  "algorithms": ["q-learning"],
+  "params": ["alpha", "epsilon", "decay", "gamma", "episodes", "seed"],
+  "defaults": { "alpha": 0.5, "epsilon": 0.1, "gamma": 0.99, "episodes": 500 },
+  "hint": "Falling off the cliff costs −100 and sends you back to the start. Every step costs −1.",
+  "challenge": {
+    "metric": "rewardCurve",
+    "target": -20,
+    "within": 300,
+    "text": "Get the 50-episode mean reward above −20 within the first 300 episodes.",
+    "hint": "Random moves next to a cliff are expensive. What if exploration faded out?"
+  }
+}
