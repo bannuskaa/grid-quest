@@ -1,5 +1,7 @@
 # Grid Quest
 
+**Repository:** https://github.com/bannuskaa/grid-quest
+
 **Live demo:** https://bannuskaa.github.io/grid-quest/
 
 A browser game that teaches search and reinforcement learning (AI in Practice, BME MSc 2026, homework #36).
